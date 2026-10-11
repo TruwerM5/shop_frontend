@@ -40,7 +40,7 @@ export default function ProductPage({
     const { product, recommended } = loaderData;
     const { productId, name, price, category, productDetails, rating, productImages } = product;
     const { description, size, color, author } = productDetails;
-    const addItemToCart = useCartStore((state) => state.addItem);
+    const addItemToCart = useCartStore((state) => state.setItems);
     const beautifiedPrice = beautifyPrice(price);
 
     const breadCrumbsPaths = [{

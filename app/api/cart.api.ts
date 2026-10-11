@@ -1,12 +1,12 @@
 import api from ".";
-import type { GetCartResponse, CartItemResponse, AddToCartResponse } from "@shop/contracts";
+import type { GetCartResponse } from "@shop/contracts";
 
 export const getCart = async () => {
-    return api.get<GetCartResponse>('/cart');
+  return api.get<GetCartResponse>("/cart");
 };
 
 export const addToCart = async (productId: number) => {
-    return api.post<AddToCartResponse>('/cart/add-to-cart', {
-        productId
-    });
+  return api.post<GetCartResponse>("/cart/add-to-cart", {
+    productId,
+  });
 };
