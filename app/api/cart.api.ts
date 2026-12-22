@@ -10,3 +10,9 @@ export const addToCart = async (productId: number) => {
     productId,
   });
 };
+
+export const setProductQuantity = async (productId: number, quantity: number) => {
+  return api.patch<GetCartResponse>(`/cart/set-quantity/${productId}`, {
+    quantity,
+  });
+}

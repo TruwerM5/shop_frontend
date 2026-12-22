@@ -90,6 +90,22 @@
     }
 }
 
+.product__cart-counter {
+    display: flex;
+    gap: 15px;
+    @apply border text-black;
+    padding: 3px 10px;
+    border-radius: 5px;
+}
+
+.product__cart-quantity {
+    font-size: 20px;
+}
+
+.product__edit-product-count {
+    font-size: 20px;
+}
+
 .product__add-to-wishlist-btn {
     width: 40px;
     height: 40px;

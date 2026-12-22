@@ -10,4 +10,7 @@ export interface CartStore {
   getCartSize: () => number;
   setItems: (cart: GetCartResponse) => void;
   clearCart: () => void;
+  isProductInCart: (productId: number) => boolean;
+  getSingleProductCount: (productId: number) => number | null;
+  changeProductQuantity: (productId: number, quantity: number) => Promise<void>
 }

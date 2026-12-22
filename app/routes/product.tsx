@@ -17,6 +17,7 @@ import ProductItem from "~/components/ProductItem/ProductItem";
 import beautifyPrice from "~/helpers/beautify-price";
 import { addToCart } from "~/api/cart.api";
 import { useCartStore } from "~/stores/cart.store";
+import { FiPlus, FiMinus } from "react-icons/fi";
 
 export function meta({
     loaderData,
@@ -40,9 +41,9 @@ export default function ProductPage({
     const { product, recommended } = loaderData;
     const { productId, name, price, category, productDetails, rating, productImages } = product;
     const { description, size, color, author } = productDetails;
-    const addItemToCart = useCartStore((state) => state.setItems);
+    const cartStore = useCartStore();
     const beautifiedPrice = beautifyPrice(price);
-
+    const productQuantity = cartStore.getSingleProductCount(productId) || 0;
     const breadCrumbsPaths = [{
         id: 1,
         title: 'Catalog',
@@ -57,14 +58,14 @@ export default function ProductPage({
         href: `/product/${productId}`,
         isActive: true,
     }];
-    
+
     const [isInWishlist, setIsInWishlist] = useState(false);
 
     // TODO
     async function handleAddToCart() {
         try {
             const { data } = await addToCart(productId);
-            addItemToCart(data);
+            cartStore.setItems(data);
         } catch {
 
         }
@@ -110,19 +111,33 @@ export default function ProductPage({
                     <span className="product__price">
                         &#36;{beautifiedPrice}
                     </span>
-                    {author && 
+                    {author &&
                     <span className="product__author-name">
                         Author: {author}
                     </span>}
                     <Rating rating={rating} />
                     <div className="product__actions">
-                        <Button
-                            text="Add to cart"
-                            type="button"
-                            onClick={handleAddToCart}
-                            customClass="product__add-to-cart-btn"
-                            icon={<IoBagAdd />}
-                        />
+                        {cartStore.isProductInCart(productId) ? (
+                            <div className="product__cart-counter">
+                                <button onClick={() => cartStore.changeProductQuantity(productId, productQuantity - 1)} className="product__edit-product-count">
+                                    <FiMinus />
+                                </button>
+                                <span className="product__cart-quantity">
+                                    {productQuantity}
+                                </span>
+                                <button onClick={() => cartStore.changeProductQuantity(productId, productQuantity + 1)} className="product__edit-product-count">
+                                    <FiPlus />
+                                </button>
+                            </div>
+                        ) : (
+                            <Button
+                                text="Add to cart"
+                                type="button"
+                                onClick={handleAddToCart}
+                                customClass="product__add-to-cart-btn"
+                                icon={<IoBagAdd />}
+                            />
+                        )}
                         <Button
                             type="button"
                             onClick={handleAddToWishlist}
@@ -136,7 +151,7 @@ export default function ProductPage({
                     </div>
                 </div>
                 <div className="product__bottom">
-                    {recommended.length > 0 && 
+                    {recommended.length > 0 &&
                     <div className="product__recommended-products">
                         <Carousel header="Recommended">
                             <>
