@@ -1,18 +1,58 @@
+@import "tailwindcss";
+
 .cart-item {
-  display: flex;
-  align-items: flex-start;
+  display: grid;
+  grid-template-areas: 
+    "image name price quantity"
+    "image actions price quantity";
   gap: 8px;
+  padding: 10px;
+  @apply border border-zinc-500 rounded-lg;
 }
 
-.cart-item__image {
+.cart-item__link {
+  display: block;
+  width: fit-content;
+  height: fit-content;
+}
+
+.cart-item__image-link {
+  grid-area: image;
   width: 120px;
   height: 120px;
 }
 
-.cart-item__product-price {
+.cart-item__image {
+  width: 100%;
+  height: 100%;
+}
+.cart-item__product-name-link {
+  grid-area: name;
+  width: 250px;
+}
+
+.cart-item__product-name {
   font-size: 20px;
 }
 
 .cart-item__total-price {
+  grid-area: price;
+  display: block;
   font-size: 20px;
+  width: 100px;
+  margin-left: auto;
+}
+
+.cart-item__counter-wrapper {
+  grid-area: quantity;
+}
+
+.cart-item__actions {
+  grid-area: actions;
+}
+
+.cart-item__remove-button {
+  padding: 5px;
+  @apply border;
+  border-radius: 5px;
 }

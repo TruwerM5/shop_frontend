@@ -1,8 +1,4 @@
-import type {
-  AddToCartResponse,
-  CartItemResponse,
-  GetCartResponse,
-} from "@shop/contracts";
+import type { DeleteCartItemResponse, GetCartResponse } from "@shop/contracts";
 
 export interface CartStore {
   cart: GetCartResponse;
@@ -12,5 +8,8 @@ export interface CartStore {
   clearCart: () => void;
   isProductInCart: (productId: number) => boolean;
   getSingleProductCount: (productId: number) => number | null;
-  changeProductQuantity: (productId: number, quantity: number) => Promise<void>
+  changeProductQuantity: (productId: number, quantity: number) => Promise<void>;
+  removeCartItem: (
+    cartItemId: number
+  ) => Promise<DeleteCartItemResponse | undefined>;
 }

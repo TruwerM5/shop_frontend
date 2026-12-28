@@ -1,7 +1,7 @@
 import { create } from "zustand";
 import type { GetCartResponse } from "@shop/contracts";
 import type { CartStore } from "../../types/cart";
-import { getCart, setProductQuantity } from "~/api/cart.api";
+import { getCart, setProductQuantity, deleteCartItem } from "~/api/cart.api";
 
 export const useCartStore = create<CartStore>((set, get) => ({
   cart: <GetCartResponse>{
@@ -35,34 +35,58 @@ export const useCartStore = create<CartStore>((set, get) => ({
   },
   isProductInCart: (productId: number) => {
     const items = get().cart.items;
-    if(!items) {
+    if (!items) {
       return false;
     }
-    return Boolean(items.find(product => product.productId === productId));
+    return Boolean(items.find((product) => product.productId === productId));
   },
   getSingleProductCount: (productId: number) => {
     const items = get().cart.items;
-    if(!items) {
+    if (!items) {
       return null;
     }
-    const item = items.find(product => product.productId === productId);
-    if(!item) {
+    const item = items.find((product) => product.productId === productId);
+    if (!item) {
       return null;
     }
     return item.quantity;
-
   },
   changeProductQuantity: async (productId: number, quantity: number) => {
-    const item = get().cart.items?.find(item => item.productId === productId);
-    if(!item) {
+    const item = get().cart.items?.find((item) => item.productId === productId);
+    if (!item) {
       throw new Error("Product is not found in cart");
     }
     const request = await setProductQuantity(productId, quantity);
-    
-    if(request.data) {
+
+    if (request.data) {
       set({
         cart: request.data,
       });
     }
-  }
+  },
+  removeCartItem: async (cartItemId: number) => {
+    const { data } = await deleteCartItem(cartItemId);
+    if (data.cartItemId) {
+      let cart = get().cart;
+      if (!cart.items) {
+        return;
+      }
+      const filteredItems = cart.items.filter(
+        (item) => item.cartItemId !== cartItemId
+      );
+      if (filteredItems.length === 0) {
+        cart = {
+          cartId: null,
+          items: null,
+        };
+      } else {
+        cart = {
+          ...cart,
+          items: filteredItems,
+        };
+      }
+      set({ cart });
+    }
+    return data;
+  },
 }));
