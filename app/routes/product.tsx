@@ -17,8 +17,7 @@ import ProductItem from "~/components/ProductItem/ProductItem";
 import beautifyPrice from "~/helpers/beautify-price";
 import { addToCart } from "~/api/cart.api";
 import { useCartStore } from "~/stores/cart.store";
-import { FiPlus, FiMinus } from "react-icons/fi";
-
+import ProductCounter from "~/components/ProductCounter/ProductCounter";
 export function meta({
     loaderData,
 }: Route.MetaArgs) {
@@ -118,17 +117,7 @@ export default function ProductPage({
                     <Rating rating={rating} />
                     <div className="product__actions">
                         {cartStore.isProductInCart(productId) ? (
-                            <div className="product__cart-counter">
-                                <button onClick={() => cartStore.changeProductQuantity(productId, productQuantity - 1)} className="product__edit-product-count">
-                                    <FiMinus />
-                                </button>
-                                <span className="product__cart-quantity">
-                                    {productQuantity}
-                                </span>
-                                <button onClick={() => cartStore.changeProductQuantity(productId, productQuantity + 1)} className="product__edit-product-count">
-                                    <FiPlus />
-                                </button>
-                            </div>
+                            <ProductCounter productId={productId} productQuantity={productQuantity} size="md" />
                         ) : (
                             <Button
                                 text="Add to cart"

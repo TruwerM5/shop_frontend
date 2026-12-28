@@ -1,0 +1,18 @@
+.cart-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.cart-item__image {
+  width: 120px;
+  height: 120px;
+}
+
+.cart-item__product-price {
+  font-size: 20px;
+}
+
+.cart-item__total-price {
+  font-size: 20px;
+}
