@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 
 .product__cart-counter {
+  width: fit-content;
   display: flex;
   gap: 15px;
   @apply border text-black;

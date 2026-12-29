@@ -22,9 +22,11 @@ export default function CartItem({
       <NavLink to={`/product/${productId}`} className="cart-item__link cart-item__image-link">
         <img src={imageSrc} alt={productName} className="cart-item__image" />
       </NavLink>
-      <NavLink to={`/product/${productId}`} className="cart-item__link cart-item__product-name-link">
-        <span className="cart-item__product-name">{productName}</span>
-      </NavLink>
+      <div className="cart-item__name-wrapper">
+        <NavLink to={`/product/${productId}`} className="cart-item__link cart-item__product-name-link">
+          <span className="cart-item__product-name">{productName}</span>
+        </NavLink>
+      </div>
       <div className="cart-item__actions">
         <button className="cart-item__remove-button" onClick={() => removeCartItem(cartItemId)}>
           <IoTrashOutline />

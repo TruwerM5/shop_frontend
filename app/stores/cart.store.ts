@@ -1,7 +1,7 @@
 import { create } from "zustand";
 import type { GetCartResponse } from "@shop/contracts";
 import type { CartStore } from "../../types/cart";
-import { getCart, setProductQuantity, deleteCartItem } from "~/api/cart.api";
+import { getCart, setProductQuantity, deleteCartItem, clearCart } from "~/api/cart.api";
 
 export const useCartStore = create<CartStore>((set, get) => ({
   cart: <GetCartResponse>{
@@ -89,4 +89,18 @@ export const useCartStore = create<CartStore>((set, get) => ({
     }
     return data;
   },
+
+  removeCart: async () => {
+    const { data } = await clearCart();
+    console.log(data);
+    if(!data) {
+      return;
+    }
+    set({
+      cart: {
+        cartId: null,
+        items: null,
+      }
+    });
+  }
 }));

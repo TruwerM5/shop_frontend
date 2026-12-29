@@ -26,6 +26,7 @@
     gap: 5px;
     padding: 10px;
     flex: 1;
+    @apply bg-white;
 }
 
 .product-item__name {
