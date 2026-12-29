@@ -12,4 +12,5 @@ export interface CartStore {
   removeCartItem: (
     cartItemId: number
   ) => Promise<DeleteCartItemResponse | undefined>;
+  removeCart: () => Promise<void>;
 }
